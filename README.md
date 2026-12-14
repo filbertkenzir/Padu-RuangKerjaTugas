@@ -218,9 +218,6 @@ classDiagram
 | Hierarki | Gradasi terbatas pada panel utama, ikon menunjukkan fungsi, dan label berbentuk kotak menandai status. Bayangan menandai dialog. Ukuran teks dan ruang memisahkan ringkasan, daftar, dan agenda. |
 | Interaksi dan media | Kontrol berbasis elemen HTML, memiliki label dan fokus yang terlihat. Logo memiliki dimensi. Aplikasi memberi pesan saat memuat, saat data kosong, dan saat operasi gagal. Tema mengikuti palet terang PADU. |
 
-## Lingkup UAS
-
-Lembar Soal UAS PBO Revisi menetapkan desktop GUI. Bukti bagian perancangan (18 poin) ada pada diagram, enam kelas konkret dan tabel SOLID. Bagian OOP (38 poin) dapat didemokan lewat validasi checklist dan pemulihan dua jenis aktivitas. Bagian GUI (14 poin) mencakup Beranda, Daftar Tugas, Detail, Kalender, Notifikasi, Profil dan dialog. Bagian program dan presentasi (30 poin) juga meminta laporan dengan pembagian kerja nyata, slide, dan video demo yang melibatkan seluruh anggota. Kumpulkan source, laporan, slide dan video melalui LeADS paling lambat 18 Desember 2026 pukul 23.59 WIB.
 
 Lihat [verifikasi desktop](VERIFIKASI.md) dan [skenario otomatis](verify-desktop.mjs).
 
