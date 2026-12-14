@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+release/
+
+# Local files
+*.local
+*.log
+.env
+.env.*
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
