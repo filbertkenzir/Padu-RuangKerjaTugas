@@ -1,28 +1,111 @@
-# PADU Desktop
+# PADU | Ruang Kerja Tugas
 
-PADU membantu mahasiswa membuat tugas kelompok, membagi pekerjaan menjadi subtugas, mencatat anggota, dan memantau tenggat serta progres. Aplikasi dimulai dengan empat tugas contoh yang dapat diedit atau dihapus.
+PADU adalah aplikasi desktop Windows untuk mengelola tugas kelompok mahasiswa. Kamu bisa membagi tugas menjadi subtugas, mencatat anggota, dan memantau progres serta tenggat dari satu ruang kerja.
 
-## Jalankan di Windows
+**Data tersimpan secara lokal.** Menambahkan nama anggota hanya mencatat keanggotaan pada komputer ini. PADU belum mengirim undangan atau menyinkronkan tugas antarperangkat.
 
-Buka `release/PADU-win32-x64/PADU.exe`. Saat memindahkan aplikasi, salin seluruh folder PADU-win32-x64 bersama resources dan DLL. Versi ini untuk Windows x64 dan tidak memerlukan server web.
+[Instalasi](#menjalankan-padu-di-windows) · [Cara penggunaan](#cara-penggunaan) · [Pengujian](#pengembangan-dan-pengujian) · [Diagram kelas](#class-diagram) · [Demo OOP](#skenario-demo)
 
-Untuk membangun dari source dengan Node.js 24 di folder ini, jalankan perintah berikut. Tutup PADU sebelum mengemas ulang karena direktori hasil build akan diganti.
+![Beranda PADU dengan ringkasan progres, daftar tugas aktif, dan agenda tujuh hari](preview.jpg)
+
+## Menjalankan PADU di Windows
+
+### Jika sudah punya paket aplikasi
+
+1. Ekstrak paket Windows x64 jika masih berbentuk ZIP.
+2. Buka folder `PADU-win32-x64` dan klik dua kali **PADU.exe**.
+3. Pada penggunaan pertama, PADU menampilkan empat tugas contoh. Kamu bisa mengedit atau menghapusnya.
+
+Paket ini dapat dijalankan tanpa memasang Node.js. Jika memindahkan aplikasi, salin seluruh folder beserta `resources` dan file DLL. Data tugas tersimpan terpisah dari folder aplikasi.
+
+### Jika mengunduh kode dari GitHub
+
+Siapkan [Node.js 24 beserta npm](https://nodejs.org/), [Git](https://git-scm.com/) dan koneksi internet untuk mengunduh dependensi. Buka PowerShell di lokasi tempat kamu ingin menyimpan proyek.
+
+```powershell
+git clone https://github.com/filbertkenzir/Padu-RuangKerjaTugas.git
+cd Padu-RuangKerjaTugas
+```
+
+Jika kamu sudah memiliki folder proyek atau mengunduhnya melalui **Code → Download ZIP**, buka PowerShell di folder yang berisi `package.json` dan langsung jalankan perintah berikut.
 
 ```powershell
 npm.cmd ci
 npm.cmd start
-npm.cmd test
+```
+
+`npm.cmd ci` memasang dependensi sesuai `package-lock.json`. Setelah itu, `npm.cmd start` membangun aplikasi dan membuka jendela Electron. Untuk penggunaan berikutnya, cukup jalankan `npm.cmd start` selama dependensi belum berubah.
+
+## Cara penggunaan
+
+### 1. Atur nama pengelola
+
+Buka **Profil**, isi **Nama pengguna**, lalu klik **Simpan nama**. Nama ini muncul pada sapaan beranda dan aktivitas penyelesaian tugas berikutnya.
+
+### 2. Buat tugas
+
+1. Klik **Tugas Baru** di Beranda atau Daftar Tugas.
+2. Isi **Judul tugas**, **Mata kuliah**, dan **Tenggat**. Misalnya, gunakan judul *Revisi Proposal* untuk mata kuliah *PBO*.
+3. Pilih prioritas **Rendah**, **Sedang**, atau **Tinggi**. Tambahkan deskripsi bila diperlukan. Estimasi waktu menerima nilai 0 sampai 999 jam.
+4. Klik **Buat tugas**. PADU membuka detail tugas dengan status **Belum dikerjakan**.
+
+### 3. Bagi pekerjaan dan catat anggota
+
+- Di **Ringkasan**, isi **Judul subtugas** lalu klik **Tambah**. Ulangi untuk setiap bagian pekerjaan, misalnya *Susun diagram* dan *Tulis kesimpulan*.
+- Di **Anggota**, masukkan nama lalu klik **Tambah**. Nama yang sudah terdaftar pada tugas yang sama akan ditolak meskipun kapitalisasinya berbeda.
+- Centang pekerjaan yang sudah selesai di **Ringkasan**. Buka **Progres** untuk melihat persentase dan jumlah subtugas yang telah selesai.
+
+### 4. Pantau tenggat
+
+| Menu | Cara menggunakan |
+|---|---|
+| **Beranda** | Buka **Fokus berikutnya** untuk melihat tugas aktif dengan tenggat paling awal. Pilih tanggal pada **Agenda 7 hari** untuk menyaring tugas. Klik **Semua** untuk kembali ke seluruh agenda minggu tersebut. |
+| **Daftar Tugas** | Cari judul atau mata kuliah dan pilih filter status. Klik baris tugas untuk membuka detail. |
+| **Kalender** | Gunakan panah untuk berpindah bulan. Klik **Hari ini** untuk kembali ke bulan berjalan. Pilih tugas pada kalender atau agenda di bawahnya. |
+| **Notifikasi** | Periksa tenggat tugas yang masih aktif, termasuk yang sudah lewat. Klik tugas untuk membuka detailnya. |
+
+### 5. Selesaikan, ubah, atau hapus tugas
+
+**Progres 100% dan status Selesai adalah dua hal berbeda.** Jika dua dari dua subtugas sudah dicentang, progres mencapai 100%. Klik **Tandai selesai** untuk mengonfirmasi penyelesaian. Jika ada subtugas yang masih terbuka, PADU meminta kamu mencentangnya dahulu. Tugas tanpa subtugas bisa langsung diselesaikan.
+
+- **Aktivitas** menampilkan riwayat anggota bergabung dan tugas diselesaikan.
+- **Edit tugas** membuka formulir perubahan. Klik **Simpan perubahan** setelah mengedit. Untuk tugas yang sudah selesai, klik **Buka kembali** terlebih dahulu.
+- **Hapus tugas** membuka dialog konfirmasi. Penghapusan juga menghilangkan subtugas dan riwayat aktivitas tugas tersebut. Pilih **Batal** atau tekan **Esc** untuk membatalkan.
+
+## Pengembangan dan pengujian
+
+Jalankan perintah dari folder yang berisi `package.json`. Tutup PADU sebelum mengemas ulang karena proses pengemasan mengganti folder hasil sebelumnya.
+
+| Perintah | Fungsi |
+|---|---|
+| `npm.cmd run check` | Memeriksa tipe TypeScript. |
+| `npm.cmd test` | Menguji aturan domain dan layanan menggunakan penyimpanan di memori. |
+| `npm.cmd run dev` | Membuka server pengembangan web. Akses alamat yang tercetak di terminal. |
+| `npm.cmd run build` | Memeriksa tipe dan membangun antarmuka serta layanan Electron di `dist/`. |
+| `npm.cmd run package:win` | Membuat paket Windows x64 di `release/PADU-win32-x64/`. |
+| `npm.cmd run test:desktop` | Menguji paket Windows dengan profil sementara dan memperbarui `preview.jpg`. Jalankan setelah pengemasan. |
+
+Untuk membuat dan menguji paket Windows dari kode terbaru, jalankan kedua perintah ini secara berurutan.
+
+```powershell
 npm.cmd run package:win
 npm.cmd run test:desktop
 ```
 
-Untuk pratinjau web saja, jalankan perintah berikut.
+### Kendala umum
 
-```powershell
-npm.cmd run dev
-```
+| Kendala | Langkah pemeriksaan |
+|---|---|
+| PowerShell tidak mengenali `npm.cmd` | Pasang Node.js 24, buka ulang terminal, lalu periksa `node -v` dan `npm.cmd -v`. |
+| npm tidak menemukan `package.json` | Pindah ke folder utama proyek. Jika menggunakan ZIP, periksa apakah masih ada satu folder di dalam hasil ekstraksi. |
+| `PADU.exe` belum ada setelah clone | Jalankan `npm.cmd start` untuk langsung menggunakan aplikasi atau `npm.cmd run package:win` untuk membuat berkas EXE. |
+| Data di browser berbeda dari desktop | Buka kembali mode yang dipakai saat membuat tugas. Browser memakai LocalStorage, sedangkan Electron memakai SQLite. |
 
-`npm.cmd run build` memeriksa tipe TypeScript dan membangun aplikasi untuk produksi. `npm.cmd test` menjalankan pengujian domain dan layanan dengan test runner bawaan Node.js.
+## Panduan membaca kode
+
+Mulai dari [kelas domain](src/domain/workspace.ts) untuk memahami aturan tugas. Lanjutkan ke [TaskService](src/application/task-service.ts) untuk melihat cara aplikasi memuat, mengubah, dan menyimpan objek.
+
+Contoh alur **Tandai selesai** dimulai dari [GUI React](src/app.tsx). [Preload](preload.cjs) meneruskan perintah ke [proses utama Electron](desktop.cjs). `TaskService.complete()` memeriksa hak pengelola melalui `change()`, lalu `Task.markCompleted()` memeriksa subtugas dan mencatat aktivitas. Jika berhasil, repository menyimpan hasilnya ke SQLite.
 
 ## Stack dan desain
 
@@ -117,7 +200,7 @@ classDiagram
 2. Tambahkan dua subtugas, lalu klik **Tandai selesai** sebelum keduanya dicentang. Aplikasi menampilkan pesan validasi.
 3. Tambahkan anggota. Centang subtugas satu per satu dan periksa progres 50% lalu 100%.
 4. Tandai tugas selesai. Buka tab **Aktivitas** untuk memperlihatkan dua override `describe()`.
-5. Muat ulang halaman. Buka tugas yang sama dan periksa status serta riwayat yang tersimpan.
+5. Tutup PADU, jalankan kembali, lalu buka tugas yang sama dari **Daftar Tugas** untuk memeriksa status dan riwayat yang tersimpan.
 
 ## Catatan pengujian versi web sebelumnya
 
