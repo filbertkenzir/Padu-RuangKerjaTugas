@@ -202,7 +202,7 @@ classDiagram
 4. Tandai tugas selesai. Buka tab **Aktivitas** untuk memperlihatkan dua override `describe()`.
 5. Tutup PADU, jalankan kembali, lalu buka tugas yang sama dari **Daftar Tugas** untuk memeriksa status dan riwayat yang tersimpan.
 
-## Catatan pengujian versi web sebelumnya
+<!-- ## Catatan pengujian versi web sebelumnya
 
 | Pemeriksaan | Hasil |
 |---|---|
@@ -216,7 +216,7 @@ classDiagram
 | Aksesibilitas | Ukuran desktop 1440 px dan mobile 360 px diuji di Chromium. Tampilan mobile tidak mengalami overflow horizontal. Navigasi keyboard, Escape, fokus, dan reduced motion diperiksa. Pasangan warna teks utama, status, dan teks hero memenuhi 4,5:1 pada warna yang dihitung. |
 | Identitas dan copy | Motif merupakan logo PADU yang tersimpan. Angka dashboard dihitung dari data. Data awal diberi label tugas contoh. Tidak ada klaim pemasaran, testimoni, foto profil sintetis, atau tautan kosong. |
 | Hierarki | Gradasi terbatas pada panel utama, ikon menunjukkan fungsi, dan label berbentuk kotak menandai status. Bayangan menandai dialog. Ukuran teks dan ruang memisahkan ringkasan, daftar, dan agenda. |
-| Interaksi dan media | Kontrol berbasis elemen HTML, memiliki label dan fokus yang terlihat. Logo memiliki dimensi. Aplikasi memberi pesan saat memuat, saat data kosong, dan saat operasi gagal. Tema mengikuti palet terang PADU. |
+| Interaksi dan media | Kontrol berbasis elemen HTML, memiliki label dan fokus yang terlihat. Logo memiliki dimensi. Aplikasi memberi pesan saat memuat, saat data kosong, dan saat operasi gagal. Tema mengikuti palet terang PADU. | -->
 
 
 Lihat [verifikasi desktop](VERIFIKASI.md) dan [skenario otomatis](verify-desktop.mjs).
